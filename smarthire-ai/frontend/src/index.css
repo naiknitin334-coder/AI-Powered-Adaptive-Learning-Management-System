@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#F7F4EF] text-[#141923] dark:bg-[#070B14] dark:text-[#F1F5F9] font-sans transition-colors duration-200;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/80 dark:bg-[#0B101C]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08];
+}
+
+.saas-card {
+  @apply bg-white dark:bg-[#0F1624] border border-slate-200/90 dark:border-white/[0.08] rounded-2xl shadow-sm dark:shadow-card hover:border-coral-500/40 dark:hover:border-coral-500/40 transition-all duration-200;
+}
+
+.cream-highlight-card {
+  @apply bg-[#F7EFE4] text-[#141923] border border-[#E8DCCB] rounded-2xl shadow-card;
+}
+
+.saas-input {
+  @apply w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#080C16] px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#F46049]/35 focus:border-[#F46049] transition;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F46049] via-[#F25749] to-[#FB7A68] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:brightness-110 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#141D2F] px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1B263D] disabled:opacity-50 transition;
+}
+
+.action-pill {
+  @apply inline-flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-[#151F33] px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#F46049]/50 hover:text-[#F46049] transition;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}

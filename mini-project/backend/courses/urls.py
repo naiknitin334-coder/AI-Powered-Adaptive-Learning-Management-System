@@ -1,0 +1,51 @@
+from django.urls import path
+from courses.views import (
+    BookmarkCourseView,
+    BookmarkLessonView,
+    CompleteLessonView,
+    CourseCatalogListView,
+    CourseCurriculumView,
+    CourseDetailView,
+    CourseEnrollmentDetailView,
+    CourseEnrollmentListCreateView,
+    CourseListView,
+    CourseProgressView,
+    EnrollCourseView,
+    GenerateCourseView,
+    GenerateQuizFromCourseView,
+    GenerateQuizFromLessonView,
+    GenerateQuizFromModuleView,
+    LessonAIAssistantView,
+    LessonDetailView,
+    MyBookmarksView,
+    MyCourseBookmarksView,
+    MyCoursesView,
+    MyLearningProgressView,
+)
+
+urlpatterns = [
+    # Interactive LMS Course Endpoints (Section 13)
+    path('courses/', CourseListView.as_view(), name='lms-course-list'),
+    path('courses/generate/', GenerateCourseView.as_view(), name='lms-course-generate'),
+    path('courses/bookmarks/', MyCourseBookmarksView.as_view(), name='lms-course-bookmarks'),
+    path('courses/<int:pk>/', CourseDetailView.as_view(), name='lms-course-detail'),
+    path('courses/<int:pk>/enroll/', EnrollCourseView.as_view(), name='lms-course-enroll'),
+    path('courses/<int:pk>/bookmark/', BookmarkCourseView.as_view(), name='lms-course-bookmark'),
+    path('courses/<int:pk>/curriculum/', CourseCurriculumView.as_view(), name='lms-course-curriculum'),
+    path('courses/<int:pk>/progress/', CourseProgressView.as_view(), name='lms-course-progress'),
+    path('courses/<int:pk>/generate-quiz/', GenerateQuizFromCourseView.as_view(), name='lms-course-generate-quiz'),
+    path('modules/<int:pk>/generate-quiz/', GenerateQuizFromModuleView.as_view(), name='lms-module-generate-quiz'),
+    path('my-courses/', MyCoursesView.as_view(), name='lms-my-courses'),
+    path('lessons/<int:pk>/', LessonDetailView.as_view(), name='lms-lesson-detail'),
+    path('lessons/<int:pk>/complete/', CompleteLessonView.as_view(), name='lms-lesson-complete'),
+    path('lessons/<int:pk>/bookmark/', BookmarkLessonView.as_view(), name='lms-lesson-bookmark'),
+    path('lessons/<int:pk>/assistant/', LessonAIAssistantView.as_view(), name='lms-lesson-assistant'),
+    path('lessons/<int:pk>/generate-quiz/', GenerateQuizFromLessonView.as_view(), name='lms-lesson-generate-quiz'),
+    path('my-bookmarks/', MyBookmarksView.as_view(), name='lms-my-bookmarks'),
+    path('my-learning-progress/', MyLearningProgressView.as_view(), name='lms-my-learning-progress'),
+
+    # Preserved external-platform enrollment routes
+    path('courses/external/catalog/', CourseCatalogListView.as_view(), name='course-catalog'),
+    path('courses/external/', CourseEnrollmentListCreateView.as_view(), name='course-enrollment-list-create'),
+    path('courses/external/<int:pk>/', CourseEnrollmentDetailView.as_view(), name='course-enrollment-detail'),
+]
